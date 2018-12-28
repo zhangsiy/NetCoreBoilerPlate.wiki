@@ -26,3 +26,15 @@ RUN dpkg -i ./newrelic/newrelic-netcore20-agent*.deb
 
 ENTRYPOINT ["dotnet", "<YOUR_SERVICE_ENTRY_DLL>"]
 ```
+* Update gulpfile.js to pass the `APP_ENV` to Docker build
+```
+gulp.task('docker:compile', ()=> 
+    spawn('docker', ['build', '-t', dockerImageTag, '-f', dockerFilePath, sourceDir], {stdio:'inherit'})
+    spawn('docker', [
+      'build', 
+      '-t', dockerImageTag,
+      '-f', dockerFilePath,
+      '--build-arg', `APP_ENV=${environment}`,
+      sourceDir], {stdio:'inherit'})
+);
+```
