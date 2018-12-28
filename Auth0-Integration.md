@@ -81,6 +81,8 @@ namespace DynamicDesign.Service.Configuration
 ```
         public void ConfigureServices(IServiceCollection services)
         {
+            ...
+
             // Authentication
             Auth0Configuration auth0Config = new Auth0Configuration();
             Configuration.GetSection("Auth0").Bind(auth0Config);
@@ -115,5 +117,7 @@ namespace DynamicDesign.Service.Configuration
             });
 
             AddAuthentication(services, auth0Config);
+
+            ...
         }
 ```
