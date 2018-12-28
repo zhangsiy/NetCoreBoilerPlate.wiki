@@ -2,7 +2,7 @@
 
 * Add "Auth0Configuration" class to "<APP>.Service/Configurations" folder
 ```
-namespace DynamicDesign.Service.Configuration
+namespace <APP>.Service.Configuration
 {
     /// <summary>
     /// Configuration related to the Auth0 server
